@@ -1,4 +1,6 @@
+import Dashboard from './features/dashboard/Dashboard'
 import { useState } from "react";
+
 import {
   BarChart3,
   CheckSquare,
@@ -111,15 +113,19 @@ function App() {
 
         {/* Page content */}
         <main className="p-4 sm:p-6 lg:p-8">
-          <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center sm:p-12">
-            <h3 className="text-xl font-semibold text-slate-800">
-              {activePage}
-            </h3>
+          {activePage === 'Dashboard' ? (
+            <Dashboard />
+          ) : (
+            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center sm:p-12">
+              <h3 className="text-xl font-semibold text-slate-800">
+                {activePage}
+              </h3>
 
-            <p className="mt-2 text-sm text-slate-500">
-              This section will be developed in its respective feature phase.
-            </p>
-          </div>
+              <p className="mt-2 text-sm text-slate-500">
+                This section will be developed in its respective feature phase.
+              </p>
+            </div>
+          )}
         </main>
       </div>
     </div>
