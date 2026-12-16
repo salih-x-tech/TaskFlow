@@ -4,12 +4,14 @@ import { useProjectStore } from './store/project.store'
 import type { Project } from './types/project.types'
 import type { ProjectFormData } from './schemas/project.schema'
 import ProjectForm from './components/ProjectForm'
+import { useTaskStore } from '../tasks/store/task.store'
 
 function Projects() {
   const projects = useProjectStore((state) => state.projects)
   const addProject = useProjectStore((state) => state.addProject)
   const updateProject = useProjectStore((state) => state.updateProject)
   const deleteProject = useProjectStore((state) => state.deleteProject)
+  const tasks = useTaskStore((state) => state.tasks)
 
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
@@ -32,19 +34,26 @@ function Projects() {
     setIsFormOpen(false)
   }
 
-  const handleDelete = (project: Project) => {
-    const confirmed = window.confirm(
-      `Are you sure you want to delete "${project.name}"?`,
-    )
-
-    if (!confirmed) return
-
-    const deleted = deleteProject(project.id, false)
-
-    if (!deleted) {
-      window.alert('This project cannot be deleted because it has associated tasks.')
-    }
-  }
+   const handleDelete = (project: Project) => {
+   const hasAssociatedTasks = tasks.some(
+     (task) => task.projectId === project.id,
+   )
+  
+   if (hasAssociatedTasks) {
+     window.alert(
+       'This project cannot be deleted because it has associated tasks. Move or delete those tasks first.',
+     )
+     return
+   }
+  
+   const confirmed = window.confirm(
+     `Are you sure you want to delete "${project.name}"?`,
+   )
+  
+   if (confirmed) {
+     deleteProject(project.id, false)
+   }
+} 
 
   const handleCancel = () => {
     setIsFormOpen(false)
