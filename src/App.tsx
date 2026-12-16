@@ -1,3 +1,4 @@
+import KanbanBoard from './features/kanban/KanbanBoard'
 import Tasks from './features/tasks/Tasks'
 import Projects from "./features/projects/Projects";
 import Dashboard from "./features/dashboard/Dashboard";
@@ -121,6 +122,8 @@ function App() {
               <Projects />
             ) : activePage === 'Tasks' ? (
               <Tasks />
+            ) : activePage === 'Kanban Board' ? (
+              <KanbanBoard />
             ) : (
               <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center sm:p-12">
                 <h3 className="text-xl font-semibold text-slate-800">
