@@ -1,5 +1,5 @@
-import KanbanBoard from './features/kanban/KanbanBoard'
-import Tasks from './features/tasks/Tasks'
+import KanbanBoard from "./features/kanban/KanbanBoard";
+import Tasks from "./features/tasks/Tasks";
 import Projects from "./features/projects/Projects";
 import Dashboard from "./features/dashboard/Dashboard";
 import { useState } from "react";
@@ -116,25 +116,25 @@ function App() {
 
         {/* Page content */}
         <main className="p-4 sm:p-6 lg:p-8">
-          {activePage === 'Dashboard' ? (
-              <Dashboard />
-            ) : activePage === 'Projects' ? (
-              <Projects />
-            ) : activePage === 'Tasks' ? (
-              <Tasks />
-            ) : activePage === 'Kanban Board' ? (
-              <KanbanBoard />
-            ) : (
-              <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center sm:p-12">
-                <h3 className="text-xl font-semibold text-slate-800">
-                  {activePage}
-                </h3>
+          {activePage === "Dashboard" ? (
+            <Dashboard />
+          ) : activePage === "Projects" ? (
+            <Projects />
+          ) : activePage === "Tasks" ? (
+            <Tasks />
+          ) : activePage === "Kanban Board" ? (
+            <KanbanBoard />
+          ) : (
+            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center sm:p-12">
+              <h3 className="text-xl font-semibold text-slate-800">
+                {activePage}
+              </h3>
 
-                <p className="mt-2 text-sm text-slate-500">
-                  This section will be developed in its respective feature phase.
-                </p>
-              </div>
-            )}
+              <p className="mt-2 text-sm text-slate-500">
+                This section will be developed in its respective feature phase.
+              </p>
+            </div>
+          )}
         </main>
       </div>
     </div>

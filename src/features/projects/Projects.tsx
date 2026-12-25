@@ -1,5 +1,6 @@
+
 import { useState } from 'react'
-import { Plus, Pencil, Trash2, FolderKanban } from 'lucide-react'
+import { Plus, Pencil, Trash2, FolderKanban, Search, X } from 'lucide-react'
 import { useProjectStore } from './store/project.store'
 import type { Project } from './types/project.types'
 import type { ProjectFormData } from './schemas/project.schema'
@@ -15,6 +16,17 @@ function Projects() {
 
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+  const [searchQuery, setSearchQuery] = useState('')
+
+  // Search projects by name or description.
+  const filteredProjects = projects.filter((project) => {
+    const query = searchQuery.trim().toLowerCase()
+
+    return (
+      project.name.toLowerCase().includes(query) ||
+      project.description.toLowerCase().includes(query)
+    )
+  })
 
   const handleCreate = (data: ProjectFormData) => {
     addProject(data)
@@ -34,26 +46,26 @@ function Projects() {
     setIsFormOpen(false)
   }
 
-   const handleDelete = (project: Project) => {
-   const hasAssociatedTasks = tasks.some(
-     (task) => task.projectId === project.id,
-   )
-  
-   if (hasAssociatedTasks) {
-     window.alert(
-       'This project cannot be deleted because it has associated tasks. Move or delete those tasks first.',
-     )
-     return
-   }
-  
-   const confirmed = window.confirm(
-     `Are you sure you want to delete "${project.name}"?`,
-   )
-  
-   if (confirmed) {
-     deleteProject(project.id, false)
-   }
-} 
+  const handleDelete = (project: Project) => {
+    const hasAssociatedTasks = tasks.some(
+      (task) => task.projectId === project.id,
+    )
+
+    if (hasAssociatedTasks) {
+      window.alert(
+        'This project cannot be deleted because it has associated tasks. Move or delete those tasks first.',
+      )
+      return
+    }
+
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${project.name}"?`,
+    )
+
+    if (confirmed) {
+      deleteProject(project.id, false)
+    }
+  }
 
   const handleCancel = () => {
     setIsFormOpen(false)
@@ -82,6 +94,35 @@ function Projects() {
         </button>
       </div>
 
+      {projects.length > 0 && (
+        <div className="relative">
+          <Search
+            size={18}
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+          />
+
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            placeholder="Search projects by name or description..."
+            aria-label="Search projects"
+            className="w-full rounded-lg border border-slate-200 bg-white py-3 pl-10 pr-10 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          />
+
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear project search"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            >
+              <X size={17} />
+            </button>
+          )}
+        </div>
+      )}
+
       {projects.length === 0 ? (
         <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
           <FolderKanban size={42} className="mx-auto text-slate-400" />
@@ -92,9 +133,26 @@ function Projects() {
             Create your first project to get started.
           </p>
         </div>
+      ) : filteredProjects.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
+          <Search size={36} className="mx-auto text-slate-400" />
+          <h2 className="mt-4 text-lg font-semibold text-slate-800">
+            No matching projects found
+          </h2>
+          <p className="mt-2 text-sm text-slate-500">
+            Try another search term or clear your search.
+          </p>
+
+          <button
+            onClick={() => setSearchQuery('')}
+            className="mt-4 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+          >
+            Clear Search
+          </button>
+        </div>
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {projects.map((project) => (
+          {filteredProjects.map((project) => (
             <article
               key={project.id}
               className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
